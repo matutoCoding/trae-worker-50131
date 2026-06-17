@@ -7,7 +7,11 @@ export default defineAppConfig({
     'pages/workshop/index',
     'pages/order/index',
     'pages/customer/index',
-    'pages/sales/index'
+    'pages/sales/index',
+    'pages/traceability/index',
+    'pages/recipe-detail/index',
+    'pages/order-add/index',
+    'pages/trial/index'
   ],
   window: {
     backgroundTextStyle: 'light',

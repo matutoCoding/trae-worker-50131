@@ -61,7 +61,7 @@ const RecipeLibraryPage: React.FC = () => {
 
   const handleRecipeClick = (id: string) => {
     console.log('[Recipes] 点击香方:', id);
-    Taro.showToast({ title: '香方详情开发中', icon: 'none' });
+    Taro.navigateTo({ url: `/pages/recipe-detail/index?id=${id}` });
   };
 
   const handleRefresh = () => {

@@ -5,7 +5,7 @@ import styles from './index.module.scss';
 import { orderList } from '@/data/orders';
 import { cellarList } from '@/data/cellars';
 import { saleList } from '@/data/sales';
-import { customerList } from '@/data/customer';
+import { customerList } from '@/data/customers';
 import dayjs from 'dayjs';
 
 const WorkshopPage: React.FC = () => {
@@ -28,7 +28,7 @@ const WorkshopPage: React.FC = () => {
     { id: 'customer', name: '客户香谱', icon: '👥', color: 'customer', path: '/pages/customer/index' },
     { id: 'sales', name: '销售台账', icon: '💰', color: 'sales', path: '/pages/sales/index' },
     { id: 'activity', name: '香事活动', icon: '🎉', color: 'activity', path: '' },
-    { id: 'trial', name: '香品试香', icon: '🌸', color: 'trial', path: '' },
+    { id: 'trial', name: '香品试香', icon: '🌸', color: 'trial', path: '/pages/trial/index' },
     { id: 'report', name: '经营报表', icon: '📊', color: 'report', path: '' },
     { id: 'supplier', name: '供应商', icon: '🏭', color: 'supplier', path: '' },
     { id: 'setting', name: '设置', icon: '⚙️', color: 'setting', path: '' }

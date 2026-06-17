@@ -55,6 +55,26 @@
   }
 }
 
+.addOrderBar {
+  padding: $spacing-md $page-padding;
+
+  .addBtn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 80rpx;
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+    border-radius: $radius-button;
+    color: white;
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+
+    .addIcon {
+      margin-right: $spacing-xs;
+    }
+  }
+}
+
 .orderList {
   padding: $spacing-md $page-padding;
 }

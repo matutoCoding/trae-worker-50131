@@ -58,7 +58,7 @@ const MaterialStockPage: React.FC = () => {
   const handleTraceability = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     console.log('[Material] 查看溯源:', id);
-    Taro.showToast({ title: '产地溯源开发中', icon: 'none' });
+    Taro.navigateTo({ url: `/pages/traceability/index?id=${id}` });
   };
 
   return (
@@ -186,7 +186,7 @@ const MaterialStockPage: React.FC = () => {
                     className={styles.originInfo}
                     onClick={(e) => handleTraceability(e, material.id)}
                   >
-                    <Text style={{ color: '$color-primary' }}>查看溯源 →</Text>
+                    <Text className={styles.traceLink}>查看溯源 →</Text>
                   </View>
                 </View>
               </View>

@@ -288,6 +288,11 @@
   }
 }
 
+.traceLink {
+  color: $color-primary;
+  font-weight: $font-weight-medium;
+}
+
 .warningBadge {
   position: absolute;
   top: -8rpx;

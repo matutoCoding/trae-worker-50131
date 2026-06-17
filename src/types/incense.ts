@@ -149,6 +149,19 @@ export interface SaleRecord {
   notes: string;
 }
 
+// 香品试香记录类型
+export interface TrialRecord {
+  id: string;
+  trialPerson: string;
+  recipeId: string;
+  recipeName: string;
+  rating: number;
+  feedback: string;
+  aromaNotes: string[];
+  trialTime: string;
+  operator: string;
+}
+
 // 统计数据类型
 export interface StatsData {
   label: string;

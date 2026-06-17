@@ -3,30 +3,32 @@ import { View, Text, ScrollView } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
 import classnames from 'classnames';
-import { orderList } from '@/data/orders';
+import { useAppStore } from '@/store';
 import StatusBadge from '@/components/StatusBadge';
 import dayjs from 'dayjs';
 
-type StatusType = 'all' | 'pending' | 'confirmed' | 'making' | 'aging' | 'completed';
+type StatusType = 'all' | 'pending' | 'confirmed' | 'making' | 'aging' | 'completed' | 'cancelled';
 
 const OrderPage: React.FC = () => {
   const [activeStatus, setActiveStatus] = useState<StatusType>('all');
+  const { orders, updateOrderStatus } = useAppStore();
 
-  const statusTabs = [
-    { id: 'all', name: '全部', count: orderList.length },
-    { id: 'pending', name: '待确认', count: orderList.filter((o) => o.status === 'pending').length },
-    { id: 'confirmed', name: '已确认', count: orderList.filter((o) => o.status === 'confirmed').length },
-    { id: 'making', name: '制作中', count: orderList.filter((o) => o.status === 'making').length },
-    { id: 'aging', name: '陈化中', count: orderList.filter((o) => o.status === 'aging').length },
-    { id: 'completed', name: '已完成', count: orderList.filter((o) => o.status === 'completed').length }
-  ];
+  const statusTabs = useMemo(() => [
+    { id: 'all', name: '全部', count: orders.length },
+    { id: 'pending', name: '待确认', count: orders.filter((o) => o.status === 'pending').length },
+    { id: 'confirmed', name: '已确认', count: orders.filter((o) => o.status === 'confirmed').length },
+    { id: 'making', name: '制作中', count: orders.filter((o) => o.status === 'making').length },
+    { id: 'aging', name: '陈化中', count: orders.filter((o) => o.status === 'aging').length },
+    { id: 'completed', name: '已完成', count: orders.filter((o) => o.status === 'completed').length },
+    { id: 'cancelled', name: '已取消', count: orders.filter((o) => o.status === 'cancelled').length }
+  ], [orders]);
 
   const filteredOrders = useMemo(() => {
     if (activeStatus === 'all') {
-      return orderList;
+      return orders;
     }
-    return orderList.filter((o) => o.status === activeStatus);
-  }, [activeStatus]);
+    return orders.filter((o) => o.status === activeStatus);
+  }, [orders, activeStatus]);
 
   const getStatusText = (status: string) => {
     const map: Record<string, string> = {
@@ -57,6 +59,42 @@ const OrderPage: React.FC = () => {
     Taro.showToast({ title: '订单详情开发中', icon: 'none' });
   };
 
+  const handleConfirm = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    console.log('[Order] 确认订单:', id);
+    Taro.showModal({
+      title: '确认订单',
+      content: '确认接受该定制订单？',
+      success: (res) => {
+        if (res.confirm) {
+          updateOrderStatus(id, 'confirmed');
+          Taro.showToast({ title: '订单已确认', icon: 'success' });
+        }
+      }
+    });
+  };
+
+  const handleCancel = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation();
+    console.log('[Order] 取消订单:', id);
+    Taro.showModal({
+      title: '取消订单',
+      content: '确定要取消该订单吗？',
+      confirmColor: '#E53935',
+      success: (res) => {
+        if (res.confirm) {
+          updateOrderStatus(id, 'cancelled');
+          Taro.showToast({ title: '订单已取消', icon: 'none' });
+        }
+      }
+    });
+  };
+
+  const handleAddOrder = () => {
+    console.log('[Order] 新增订单');
+    Taro.navigateTo({ url: '/pages/order-add/index' });
+  };
+
   const handleAction = (e: React.MouseEvent, action: string, id: string) => {
     e.stopPropagation();
     console.log('[Order] 操作:', action, id);
@@ -82,6 +120,14 @@ const OrderPage: React.FC = () => {
           </View>
         ))}
       </ScrollView>
+
+      {/* 新增订单按钮 */}
+      <View className={styles.addOrderBar}>
+        <View className={styles.addBtn} onClick={handleAddOrder}>
+          <Text className={styles.addIcon}>➕</Text>
+          <Text className={styles.addText}>新增定制订单</Text>
+        </View>
+      </View>
 
       {/* 订单列表 */}
       <View className={styles.orderList}>
@@ -143,13 +189,13 @@ const OrderPage: React.FC = () => {
                     <>
                       <View
                         className={`${styles.btn} ${styles.outline}`}
-                        onClick={(e) => handleAction(e, 'cancel', order.id)}
+                        onClick={(e) => handleCancel(e, order.id)}
                       >
                         <Text>取消</Text>
                       </View>
                       <View
                         className={`${styles.btn} ${styles.primary}`}
-                        onClick={(e) => handleAction(e, 'confirm', order.id)}
+                        onClick={(e) => handleConfirm(e, order.id)}
                       >
                         <Text>确认</Text>
                       </View>
