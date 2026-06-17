@@ -1,0 +1,345 @@
+.page {
+  min-height: 100vh;
+  background: #FAF5EF;
+  padding-bottom: 40px;
+}
+
+.header {
+  background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+  padding: 40px 32px 48px;
+  color: white;
+}
+
+.customerInfo {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+
+  .avatarImg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .avatarText {
+    font-size: 48px;
+    font-weight: bold;
+    color: white;
+  }
+}
+
+.info {
+  flex: 1;
+
+  .name {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 8px;
+  }
+
+  .phone {
+    font-size: 26px;
+    opacity: 0.9;
+    margin-bottom: 12px;
+  }
+
+  .createTime {
+    font-size: 22px;
+    opacity: 0.8;
+  }
+}
+
+.statsRow {
+  display: flex;
+  margin-top: 32px;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.statItem {
+  flex: 1;
+  text-align: center;
+
+  & + & {
+    border-left: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .num {
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  .label {
+    font-size: 22px;
+    opacity: 0.9;
+  }
+}
+
+.section {
+  margin: 24px 24px 0;
+  background: white;
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: 0 4px 20px rgba(139, 69, 19, 0.08);
+}
+
+.sectionTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .icon {
+      font-size: 32px;
+    }
+
+    .title {
+      font-size: 30px;
+      font-weight: bold;
+      color: #2D2D2D;
+    }
+  }
+
+  .more {
+    font-size: 24px;
+    color: #8B4513;
+  }
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.tag {
+  padding: 10px 20px;
+  background: #FDF5E6;
+  color: #8B4513;
+  border-radius: 30px;
+  font-size: 24px;
+}
+
+.favoriteList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.favoriteItem {
+  padding: 16px 24px;
+  background: #F8F0E8;
+  border-radius: 12px;
+  font-size: 26px;
+  color: #5D4037;
+  border: 2px solid transparent;
+  transition: all 0.2s;
+
+  &:active {
+    background: #EFE1D0;
+    border-color: #8B4513;
+  }
+}
+
+.orderList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.orderItem {
+  padding: 20px;
+  background: #FAF5EF;
+  border-radius: 12px;
+  border-left: 6px solid #8B4513;
+
+  .orderHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .orderNo {
+      font-size: 24px;
+      color: #666;
+    }
+
+    .status {
+      font-size: 22px;
+      padding: 6px 16px;
+      border-radius: 20px;
+      background: #E8F5E9;
+      color: #2E7D32;
+    }
+  }
+
+  .orderInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    .left {
+      flex: 1;
+
+      .type {
+        font-size: 28px;
+        font-weight: 500;
+        color: #2D2D2D;
+        margin-bottom: 6px;
+      }
+
+      .date {
+        font-size: 22px;
+        color: #999;
+      }
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: bold;
+      color: #8B4513;
+    }
+  }
+}
+
+.trialList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.trialItem {
+  padding: 20px;
+  background: #FAF5EF;
+  border-radius: 12px;
+
+  .trialHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+
+    .recipeName {
+      font-size: 28px;
+      font-weight: 500;
+      color: #2D2D2D;
+    }
+
+    .rating {
+      font-size: 26px;
+      color: #FF8F00;
+    }
+  }
+
+  .aromaTags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+
+  .aromaTag {
+    padding: 6px 14px;
+    background: white;
+    border-radius: 16px;
+    font-size: 22px;
+    color: #8B4513;
+  }
+
+  .feedback {
+    font-size: 24px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+
+  .trialTime {
+    font-size: 22px;
+    color: #999;
+  }
+}
+
+.notesSection {
+  .notesText {
+    font-size: 26px;
+    color: #666;
+    line-height: 1.7;
+  }
+}
+
+.customRecipes {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.recipeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background: #FAF5EF;
+  border-radius: 12px;
+
+  .recipeInfo {
+    flex: 1;
+
+    .recipeName {
+      font-size: 28px;
+      font-weight: 500;
+      color: #2D2D2D;
+      margin-bottom: 6px;
+    }
+
+    .recipeDesc {
+      font-size: 24px;
+      color: #86909C;
+    }
+  }
+
+  .recipeDate {
+    font-size: 24px;
+    color: #86909C;
+  }
+}
+
+.emptyState {
+  text-align: center;
+  padding: 40px 0;
+
+  .icon {
+    font-size: 64px;
+    margin-bottom: 16px;
+  }
+
+  .text {
+    font-size: 26px;
+    color: #999;
+  }
+}
+
+.backBtn {
+  text-align: center;
+  font-size: 24px;
+  color: #86909C;
+  margin-top: 32px;
+  padding: 16px;
+}

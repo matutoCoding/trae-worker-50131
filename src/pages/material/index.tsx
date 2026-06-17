@@ -5,10 +5,13 @@ import styles from './index.module.scss';
 import classnames from 'classnames';
 import { materialList, materialCategories } from '@/data/materials';
 import StatusBadge from '@/components/StatusBadge';
+import dayjs from 'dayjs';
 
 const MaterialStockPage: React.FC = () => {
   const [activeCategory, setActiveCategory] = useState('all');
   const [searchKeyword, setSearchKeyword] = useState('');
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [showLowStockOnly, setShowLowStockOnly] = useState(false);
 
   const categoryMap: Record<string, string> = {
     main: '香料主材',
@@ -33,8 +36,16 @@ const MaterialStockPage: React.FC = () => {
       );
     }
 
-    return list;
-  }, [activeCategory, searchKeyword]);
+    if (showLowStockOnly) {
+      list = list.filter((item) => item.stock <= item.minStock);
+    }
+
+    return list.sort((a, b) => {
+      const aLow = a.stock <= a.minStock ? 1 : 0;
+      const bLow = b.stock <= b.minStock ? 1 : 0;
+      return bLow - aLow;
+    });
+  }, [activeCategory, searchKeyword, showLowStockOnly]);
 
   const stats = useMemo(() => {
     const lowStockCount = materialList.filter((m) => m.stock <= m.minStock).length;
@@ -51,14 +62,34 @@ const MaterialStockPage: React.FC = () => {
   };
 
   const handleMaterialClick = (id: string) => {
-    console.log('[Material] 点击原料:', id);
-    Taro.showToast({ title: '原料详情开发中', icon: 'none' });
+    setExpandedId(expandedId === id ? null : id);
   };
 
   const handleTraceability = (e: React.MouseEvent, id: string) => {
     e.stopPropagation();
     console.log('[Material] 查看溯源:', id);
     Taro.navigateTo({ url: `/pages/traceability/index?id=${id}` });
+  };
+
+  const getStepIcon = (step: string) => {
+    const icons: Record<string, string> = {
+      '采香': '🌿',
+      '采伐': '🪵',
+      '采脂': '💧',
+      '采摘': '🌸',
+      '采挖': '⛏️',
+      '收割': '🌾',
+      '初加工': '⚙️',
+      '炮制': '🔥',
+      '筛选': '🔍',
+      '加工': '🔧',
+      '阴干': '☀️',
+      '晒干': '☀️',
+      '晾晒': '☀️',
+      '蒸晒': '♨️',
+      '入库': '📦'
+    };
+    return icons[step] || '📋';
   };
 
   return (
@@ -90,9 +121,15 @@ const MaterialStockPage: React.FC = () => {
             <Text className={styles.num}>{stats.totalValue}</Text>
             <Text className={styles.label}>库存总量(g)</Text>
           </View>
-          <View className={classnames(styles.statsCard, styles.warning)}>
+          <View
+            className={classnames(styles.statsCard, styles.warning)}
+            onClick={() => setShowLowStockOnly(!showLowStockOnly)}
+          >
             <Text className={styles.num}>{stats.lowStock}</Text>
             <Text className={styles.label}>库存预警</Text>
+            {showLowStockOnly && (
+              <View className={styles.filterActive}>仅看低库存</View>
+            )}
           </View>
         </View>
       </View>
@@ -124,6 +161,14 @@ const MaterialStockPage: React.FC = () => {
               ({filteredMaterials.length})
             </Text>
           </Text>
+          {showLowStockOnly && (
+            <Text
+              className={styles.clearFilter}
+              onClick={() => setShowLowStockOnly(false)}
+            >
+              清除筛选
+            </Text>
+          )}
         </View>
       </View>
 
@@ -134,7 +179,8 @@ const MaterialStockPage: React.FC = () => {
               key={material.id}
               className={classnames(
                 styles.materialCard,
-                isLowStock(material.stock, material.minStock) && styles.lowStock
+                isLowStock(material.stock, material.minStock) && styles.lowStock,
+                expandedId === material.id && styles.expanded
               )}
               onClick={() => handleMaterialClick(material.id)}
             >
@@ -145,6 +191,11 @@ const MaterialStockPage: React.FC = () => {
                   mode="aspectFill"
                   onError={(e) => console.error('[Material] 图片加载失败:', e)}
                 />
+                {isLowStock(material.stock, material.minStock) && (
+                  <View className={styles.lowStockBadge}>
+                    <Text>库存不足</Text>
+                  </View>
+                )}
               </View>
               <View className={styles.materialInfo}>
                 <View className={styles.materialHeader}>
@@ -182,14 +233,61 @@ const MaterialStockPage: React.FC = () => {
                     </Text>
                     <Text className={styles.unit}>{material.unit}</Text>
                   </View>
-                  <View
-                    className={styles.originInfo}
-                    onClick={(e) => handleTraceability(e, material.id)}
-                  >
-                    <Text className={styles.traceLink}>查看溯源 →</Text>
+                  <View className={styles.stockActions}>
+                    <Text
+                      className={styles.traceLink}
+                      onClick={(e) => handleTraceability(e, material.id)}
+                    >
+                      查看溯源 →
+                    </Text>
+                    <Text className={styles.expandIcon}>
+                      {expandedId === material.id ? '▲' : '▼'}
+                    </Text>
                   </View>
                 </View>
               </View>
+
+              {/* 展开的溯源摘要 */}
+              {expandedId === material.id && (
+                <View className={styles.traceSummary}>
+                  <View className={styles.traceTitle}>
+                    <Text className={styles.traceTitleText}>溯源摘要</Text>
+                    <Text
+                      className={styles.viewDetail}
+                      onClick={(e) => handleTraceability(e, material.id)}
+                    >
+                      查看详情 →
+                    </Text>
+                  </View>
+                  <View className={styles.traceSteps}>
+                    {material.traceability.map((trace, index) => (
+                      <View key={index} className={styles.traceStep}>
+                        <View className={styles.stepDot} />
+                        <View className={styles.stepContent}>
+                          <View className={styles.stepHeader}>
+                            <Text className={styles.stepIcon}>
+                              {getStepIcon(trace.step)}
+                            </Text>
+                            <Text className={styles.stepName}>{trace.step}</Text>
+                          </View>
+                          <Text className={styles.stepTime}>
+                            {dayjs(trace.time).format('MM-DD')}
+                          </Text>
+                          <Text className={styles.stepOperator}>
+                            经手人：{trace.operator}
+                          </Text>
+                          <Text className={styles.stepLocation}>
+                            📍 {trace.location}
+                          </Text>
+                        </View>
+                        {index < material.traceability.length - 1 && (
+                          <View className={styles.stepLine} />
+                        )}
+                      </View>
+                    ))}
+                  </View>
+                </View>
+              )}
             </View>
           ))
         ) : (

@@ -11,7 +11,8 @@ export default defineAppConfig({
     'pages/traceability/index',
     'pages/recipe-detail/index',
     'pages/order-add/index',
-    'pages/trial/index'
+    'pages/trial/index',
+    'pages/customer-detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',

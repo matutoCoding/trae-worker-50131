@@ -1,22 +1,37 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import { CustomOrder, TrialRecord } from '@/types/incense';
+import { CustomOrder, TrialRecord, SaleRecord } from '@/types/incense';
 import { orderList as initialOrderList } from '@/data/orders';
+import { saleList as initialSaleList } from '@/data/sales';
 import dayjs from 'dayjs';
 
 interface AppState {
   orders: CustomOrder[];
   trialRecords: TrialRecord[];
+  sales: SaleRecord[];
 
   updateOrderStatus: (orderId: string, status: CustomOrder['status']) => void;
   addOrder: (order: Omit<CustomOrder, 'id' | 'orderNo' | 'createTime'>) => void;
   addTrialRecord: (record: Omit<TrialRecord, 'id' | 'trialTime'>) => void;
+  addSaleRecord: (record: Omit<SaleRecord, 'id' | 'orderNo' | 'saleTime'>) => void;
+
+  getOrdersByCustomer: (customerName: string) => CustomOrder[];
+  getTrialRecordsByCustomer: (trialPerson: string) => TrialRecord[];
+  getSalesByCustomer: (customerName: string) => SaleRecord[];
+  getTodaySales: () => number;
+  getMonthSales: () => number;
 }
 
 const generateOrderNo = () => {
   const dateStr = dayjs().format('YYYYMMDD');
   const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
   return `X${dateStr}${random}`;
+};
+
+const generateSaleNo = () => {
+  const dateStr = dayjs().format('YYYYMMDD');
+  const random = Math.floor(Math.random() * 10000).toString().padStart(4, '0');
+  return `XS${dateStr}${random}`;
 };
 
 const initialTrialRecords: TrialRecord[] = [
@@ -60,6 +75,7 @@ export const useAppStore = create<AppState>()(
     (set, get) => ({
       orders: initialOrderList,
       trialRecords: initialTrialRecords,
+      sales: initialSaleList,
 
       updateOrderStatus: (orderId: string, status: CustomOrder['status']) => {
         set((state) => ({
@@ -90,6 +106,42 @@ export const useAppStore = create<AppState>()(
         set((state) => ({
           trialRecords: [newRecord, ...state.trialRecords]
         }));
+      },
+
+      addSaleRecord: (recordData) => {
+        const newRecord: SaleRecord = {
+          ...recordData,
+          id: Date.now().toString(),
+          orderNo: generateSaleNo(),
+          saleTime: dayjs().format('YYYY-MM-DD HH:mm:ss')
+        };
+        set((state) => ({
+          sales: [newRecord, ...state.sales]
+        }));
+      },
+
+      getOrdersByCustomer: (customerName: string) => {
+        return get().orders.filter((o) => o.customerName === customerName);
+      },
+
+      getTrialRecordsByCustomer: (trialPerson: string) => {
+        return get().trialRecords.filter((r) => r.trialPerson === trialPerson);
+      },
+
+      getSalesByCustomer: (customerName: string) => {
+        return get().sales.filter((s) => s.customerName === customerName);
+      },
+
+      getTodaySales: () => {
+        return get().sales
+          .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'day'))
+          .reduce((sum, s) => sum + s.amount, 0);
+      },
+
+      getMonthSales: () => {
+        return get().sales
+          .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'month'))
+          .reduce((sum, s) => sum + s.amount, 0);
       }
     }),
     {

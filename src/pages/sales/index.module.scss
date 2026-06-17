@@ -313,3 +313,267 @@
     line-height: 1.5;
   }
 }
+
+.todayBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+  padding: $spacing-md;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-md;
+
+  .todayLabel {
+    font-size: $font-size-sm;
+    opacity: 0.9;
+  }
+
+  .todayAmount {
+    font-size: $font-size-md;
+    font-weight: $font-weight-bold;
+  }
+}
+
+.actionBar {
+  display: flex;
+  gap: $spacing-sm;
+  padding: $spacing-md $page-padding;
+  background: $color-bg-card;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.filterBtn,
+.addBtn {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  position: relative;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.filterBtn {
+  background: $color-bg-warm;
+  color: $color-primary;
+}
+
+.filterDot {
+  position: absolute;
+  top: 16rpx;
+  right: 40%;
+  width: 16rpx;
+  height: 16rpx;
+  background: #F44336;
+  border-radius: 50%;
+}
+
+.addBtn {
+  background: $color-primary;
+  color: white;
+}
+
+.filterPanel {
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.filterLabel {
+  width: 120rpx;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  flex-shrink: 0;
+}
+
+.filterValue {
+  flex: 1;
+
+  .active {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.filterInput {
+  flex: 1;
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+}
+
+.filterActions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.resetBtn,
+.confirmBtn {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.resetBtn {
+  background: $color-bg-warm;
+  color: $color-text-secondary;
+}
+
+.confirmBtn {
+  background: $color-primary;
+  color: white;
+}
+
+.addForm {
+  background: $color-bg-card;
+  padding: $spacing-lg $page-padding;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.formTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+  margin-bottom: $spacing-lg;
+
+  .closeBtn {
+    font-size: 36rpx;
+    color: $color-text-tertiary;
+    padding: 8rpx;
+  }
+}
+
+.formItem {
+  margin-bottom: $spacing-md;
+
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    margin-bottom: $spacing-sm;
+    display: block;
+  }
+}
+
+.pickerWrap {
+  background: $color-bg-page;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+
+  .value {
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+  }
+
+  .placeholder {
+    font-size: $font-size-sm;
+    color: $color-text-placeholder;
+  }
+}
+
+.formRow {
+  display: flex;
+  gap: $spacing-md;
+
+  .formItem {
+    flex: 1;
+  }
+}
+
+.quantityWrap {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  background: $color-bg-page;
+  padding: $spacing-sm;
+  border-radius: $radius-sm;
+}
+
+.quantityBtn {
+  width: 56rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: $color-bg-warm;
+  border-radius: $radius-sm;
+  font-size: $font-size-lg;
+  color: $color-primary;
+
+  &:active {
+    background: $color-primary;
+    color: white;
+  }
+}
+
+.quantityNum {
+  flex: 1;
+  text-align: center;
+  font-size: $font-size-md;
+  font-weight: $font-weight-semibold;
+  color: $color-text-primary;
+}
+
+.input {
+  font-size: $font-size-sm;
+  color: $color-text-primary;
+  background: $color-bg-page;
+  padding: $spacing-sm $spacing-md;
+  border-radius: $radius-sm;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.formActions {
+  display: flex;
+  gap: $spacing-md;
+  margin-top: $spacing-lg;
+}
+
+.cancelBtn,
+.submitBtn {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-md 0;
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+
+  &:active {
+    opacity: 0.8;
+  }
+}
+
+.cancelBtn {
+  background: $color-bg-warm;
+  color: $color-text-secondary;
+}
+
+.submitBtn {
+  background: $color-primary;
+  color: white;
+}

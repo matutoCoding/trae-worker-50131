@@ -32,7 +32,7 @@ const CustomerPage: React.FC = () => {
 
   const handleCustomerClick = (id: string) => {
     console.log('[Customer] 点击客户:', id);
-    Taro.showToast({ title: '客户详情开发中', icon: 'none' });
+    Taro.navigateTo({ url: `/pages/customer-detail/index?id=${id}` });
   };
 
   const getInitial = (name: string) => {

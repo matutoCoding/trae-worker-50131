@@ -1,6 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import { View, Text, Input, Textarea, ScrollView } from '@tarojs/components';
-import Taro, { useRouter } from '@tarojs/taro';
+import Taro, { useRouter, useDidShow } from '@tarojs/taro';
 import styles from './index.module.scss';
 import classnames from 'classnames';
 import { useAppStore } from '@/store';
@@ -12,11 +12,23 @@ const aromaOptions = [
   '清香', '浓香', '甜香', '药香', '微苦', '甘醇'
 ];
 
+const ratingFilterOptions = [
+  { value: 0, label: '全部' },
+  { value: 5, label: '5星' },
+  { value: 4, label: '4星以上' },
+  { value: 3, label: '3星以上' },
+  { value: 2, label: '2星及以下' }
+];
+
 const TrialPage: React.FC = () => {
   const router = useRouter();
   const { trialRecords, addTrialRecord } = useAppStore();
 
   const [showForm, setShowForm] = useState(false);
+  const [showFilter, setShowFilter] = useState(false);
+  const [selectedRecipeId, setSelectedRecipeId] = useState('');
+  const [selectedRating, setSelectedRating] = useState(0);
+  const [keepContent, setKeepContent] = useState(false);
   const [form, setForm] = useState({
     trialPerson: '',
     recipeId: router.params.recipeId || '',
@@ -24,6 +36,20 @@ const TrialPage: React.FC = () => {
     rating: 0,
     feedback: '',
     aromaNotes: [] as string[]
+  });
+
+  useDidShow(() => {
+    if (router.params.recipeId && !showForm) {
+      setShowForm(true);
+      const recipe = recipeList.find((r) => r.id === router.params.recipeId);
+      if (recipe) {
+        setForm((prev) => ({
+          ...prev,
+          recipeId: recipe.id,
+          recipeName: recipe.name
+        }));
+      }
+    }
   });
 
   const stats = useMemo(() => {
@@ -36,6 +62,24 @@ const TrialPage: React.FC = () => {
     ).length;
     return { total, avgRating, thisMonth };
   }, [trialRecords]);
+
+  const filteredRecords = useMemo(() => {
+    let list = [...trialRecords];
+
+    if (selectedRecipeId) {
+      list = list.filter((r) => r.recipeId === selectedRecipeId);
+    }
+
+    if (selectedRating > 0) {
+      if (selectedRating === 2) {
+        list = list.filter((r) => r.rating <= 2);
+      } else {
+        list = list.filter((r) => r.rating >= selectedRating);
+      }
+    }
+
+    return list.sort((a, b) => dayjs(b.trialTime).valueOf() - dayjs(a.trialTime).valueOf());
+  }, [trialRecords, selectedRecipeId, selectedRating]);
 
   const handleChange = (field: string, value: any) => {
     setForm((prev) => ({
@@ -91,15 +135,24 @@ const TrialPage: React.FC = () => {
 
           Taro.showToast({ title: '记录已保存', icon: 'success' });
 
-          setShowForm(false);
-          setForm({
-            trialPerson: '',
-            recipeId: '',
-            recipeName: '',
-            rating: 0,
-            feedback: '',
-            aromaNotes: []
-          });
+          if (keepContent) {
+            setForm((prev) => ({
+              ...prev,
+              rating: 0,
+              feedback: '',
+              aromaNotes: []
+            }));
+          } else {
+            setShowForm(false);
+            setForm({
+              trialPerson: '',
+              recipeId: '',
+              recipeName: '',
+              rating: 0,
+              feedback: '',
+              aromaNotes: []
+            });
+          }
         }
       }
     });
@@ -130,8 +183,25 @@ const TrialPage: React.FC = () => {
     });
   };
 
+  const handleViewRecipe = (recipeId: string) => {
+    Taro.navigateTo({ url: `/pages/recipe-detail/index?id=${recipeId}` });
+  };
+
+  const handleGoToRecipe = () => {
+    if (form.recipeId) {
+      Taro.navigateTo({ url: `/pages/recipe-detail/index?id=${form.recipeId}` });
+    }
+  };
+
   const getRatingStars = (rating: number) => {
     return '★'.repeat(rating) + '☆'.repeat(5 - rating);
+  };
+
+  const hasActiveFilter = selectedRecipeId || selectedRating > 0;
+
+  const clearFilter = () => {
+    setSelectedRecipeId('');
+    setSelectedRating(0);
   };
 
   return (
@@ -156,11 +226,77 @@ const TrialPage: React.FC = () => {
         </View>
       </View>
 
-      {/* 新增试香按钮 */}
-      <View className={styles.addBtn} onClick={() => setShowForm(!showForm)}>
-        <Text className={styles.icon}>{showForm ? '−' : '+'}</Text>
-        <Text className={styles.text}>{showForm ? '收起表单' : '新增试香记录'}</Text>
+      {/* 操作栏 */}
+      <View className={styles.actionBar}>
+        <View className={styles.filterBtn} onClick={() => setShowFilter(!showFilter)}>
+          <Text className={styles.icon}>🔍</Text>
+          <Text className={styles.text}>筛选</Text>
+          {hasActiveFilter && <View className={styles.dot} />}
+        </View>
+        <View className={styles.addBtn} onClick={() => setShowForm(!showForm)}>
+          <Text className={styles.icon}>{showForm ? '−' : '+'}</Text>
+          <Text className={styles.text}>{showForm ? '收起' : '新增试香'}</Text>
+        </View>
       </View>
+
+      {/* 筛选面板 */}
+      {showFilter && (
+        <View className={styles.filterPanel}>
+          <View className={styles.filterItem}>
+            <Text className={styles.filterLabel}>按香方</Text>
+            <ScrollView className={styles.recipeFilter} scrollX showsHorizontalScrollIndicator={false}>
+              <View
+                className={classnames(
+                  styles.filterTag,
+                  !selectedRecipeId && styles.active
+                )}
+                onClick={() => setSelectedRecipeId('')}
+              >
+                <Text>全部</Text>
+              </View>
+              {recipeList.map((recipe) => (
+                <View
+                  key={recipe.id}
+                  className={classnames(
+                    styles.filterTag,
+                    selectedRecipeId === recipe.id && styles.active
+                  )}
+                  onClick={() => setSelectedRecipeId(recipe.id)}
+                >
+                  <Text>{recipe.name}</Text>
+                </View>
+              ))}
+            </ScrollView>
+          </View>
+
+          <View className={styles.filterItem}>
+            <Text className={styles.filterLabel}>按评分</Text>
+            <View className={styles.ratingFilter}>
+              {ratingFilterOptions.map((opt) => (
+                <View
+                  key={opt.value}
+                  className={classnames(
+                    styles.filterTag,
+                    selectedRating === opt.value && styles.active
+                  )}
+                  onClick={() => setSelectedRating(opt.value)}
+                >
+                  <Text>{opt.label}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+
+          <View className={styles.filterActions}>
+            <View className={styles.resetBtn} onClick={clearFilter}>
+              <Text>重置</Text>
+            </View>
+            <View className={styles.confirmBtn} onClick={() => setShowFilter(false)}>
+              <Text>确定</Text>
+            </View>
+          </View>
+        </View>
+      )}
 
       {/* 新增试香表单 */}
       {showForm && (
@@ -168,6 +304,11 @@ const TrialPage: React.FC = () => {
           <View className={styles.sectionTitle}>
             <Text className={styles.icon}>📝</Text>
             <Text>试香记录</Text>
+            {form.recipeId && (
+              <Text className={styles.jumpLink} onClick={handleGoToRecipe}>
+                查看香方 →
+              </Text>
+            )}
           </View>
 
           <View className={styles.formItem}>
@@ -188,8 +329,7 @@ const TrialPage: React.FC = () => {
               <Text className={styles.required}>*</Text>
               选择香品
             </Text>
-            <View
-              className={styles.recipeSelector}>
+            <View className={styles.recipeSelector}>
               {recipeList.slice(0, 6).map((recipe) => (
                 <View
                   key={recipe.id}
@@ -229,6 +369,7 @@ const TrialPage: React.FC = () => {
                   {form.rating >= star ? '★' : '☆'}
                 </Text>
               ))}
+              <Text className={styles.ratingValue}>{form.rating > 0 ? `${form.rating}.0` : ''}</Text>
             </View>
           </View>
 
@@ -236,17 +377,17 @@ const TrialPage: React.FC = () => {
             <Text className={styles.label}>香气描述</Text>
             <View className={styles.aromaTags}>
               {aromaOptions.map((aroma) => (
-              <View
-                key={aroma}
-                className={classnames(
-                  styles.tag,
-                  form.aromaNotes.includes(aroma) && styles.active
-                )}
-                onClick={() => handleAromaToggle(aroma)}
-              >
-                <Text>{aroma}</Text>
-              </View>
-            ))}
+                <View
+                  key={aroma}
+                  className={classnames(
+                    styles.tag,
+                    form.aromaNotes.includes(aroma) && styles.active
+                  )}
+                  onClick={() => handleAromaToggle(aroma)}
+                >
+                  <Text>{aroma}</Text>
+                </View>
+              ))}
             </View>
           </View>
 
@@ -261,6 +402,15 @@ const TrialPage: React.FC = () => {
             />
           </View>
 
+          <View className={styles.formItem}>
+            <View className={styles.keepContentRow} onClick={() => setKeepContent(!keepContent)}>
+              <View className={classnames(styles.checkbox, keepContent && styles.checked)}>
+                {keepContent && <Text className={styles.checkIcon}>✓</Text>}
+              </View>
+              <Text className={styles.keepLabel}>保存后保留试香人，继续记录</Text>
+            </View>
+          </View>
+
           <View className={styles.formActions}>
             <View className={`${styles.btn} ${styles.secondary}`} onClick={handleReset}>
               重置
@@ -273,61 +423,82 @@ const TrialPage: React.FC = () => {
       )}
 
       {/* 试香记录列表 */}
-      <ScrollView className={styles.recordsSection} scrollY>
+      <View className={styles.recordsSection}>
         <View className={styles.recordsTitle}>
           <Text className={styles.icon}>📋</Text>
-          <Text>最近试香记录</Text>
+          <Text>
+            试香记录
+            <Text style={{ fontSize: 24, color: '#86909C', fontWeight: 'normal', marginLeft: 8 }}>
+              ({filteredRecords.length})
+            </Text>
+          </Text>
+          {hasActiveFilter && (
+            <Text className={styles.clearFilter} onClick={clearFilter}>
+              清除筛选
+            </Text>
+          )}
         </View>
 
-        {trialRecords.length > 0 ? (
-          trialRecords.map((record) => (
-            <View key={record.id} className={styles.recordCard}>
-              <View className={styles.recordHeader}>
-                <View className={styles.recipeInfo}>
-                  <Text className={styles.recipeName}>{record.recipeName}</Text>
-                  <Text className={styles.trialPerson}>试香人：{record.trialPerson}</Text>
+        <ScrollView className={styles.recordsScroll} scrollY>
+          {filteredRecords.length > 0 ? (
+            filteredRecords.map((record) => (
+              <View key={record.id} className={styles.recordCard}>
+                <View className={styles.recordHeader}>
+                  <View className={styles.recipeInfo}>
+                    <Text
+                      className={styles.recipeName}
+                      onClick={() => handleViewRecipe(record.recipeId)}
+                    >
+                      {record.recipeName} →
+                    </Text>
+                    <Text className={styles.trialPerson}>试香人：{record.trialPerson}</Text>
+                  </View>
+                  <View className={styles.rating}>
+                    <Text className={styles.stars}>{getRatingStars(record.rating)}</Text>
+                    <Text className={styles.value}>{record.rating}.0</Text>
+                  </View>
                 </View>
-                <View className={styles.rating}>
-                  <Text className={styles.stars}>{getRatingStars(record.rating)}</Text>
-                  <Text className={styles.value}>{record.rating}.0</Text>
-                </View>
-              </View>
 
-              <View className={styles.recordBody}>
-                {record.aromaNotes.length > 0 && (
-                  <View className={styles.aromaSection}>
-                    <Text className={styles.label}>香气描述</Text>
-                    <View className={styles.tags}>
-                      {record.aromaNotes.map((note, index) => (
-                        <Text key={index} className={styles.tag}>
-                          {note}
-                        </Text>
-                      ))}
+                <View className={styles.recordBody}>
+                  {record.aromaNotes.length > 0 && (
+                    <View className={styles.aromaSection}>
+                      <Text className={styles.recordLabel}>香气描述</Text>
+                      <View className={styles.tags}>
+                        {record.aromaNotes.map((note, index) => (
+                          <Text key={index} className={styles.tag}>
+                            {note}
+                          </Text>
+                        ))}
+                      </View>
                     </View>
-                  </View>
-                )}
+                  )}
 
-                {record.feedback && (
-                  <View className={styles.feedback}>
-                    <Text className={styles.label}>试香反馈</Text>
-                    <Text className={styles.text}>{record.feedback}</Text>
-                  </View>
-                )}
-              </View>
+                  {record.feedback && (
+                    <View className={styles.feedback}>
+                      <Text className={styles.recordLabel}>试香反馈</Text>
+                      <Text className={styles.text}>{record.feedback}</Text>
+                    </View>
+                  )}
+                </View>
 
-              <View className={styles.recordFooter}>
-                <Text className={styles.time}>试香时间：{record.trialTime}</Text>
-                <Text className={styles.operator}>记录人：{record.operator}</Text>
+                <View className={styles.recordFooter}>
+                  <Text className={styles.time}>
+                    {dayjs(record.trialTime).format('MM-DD HH:mm')}
+                  </Text>
+                  <Text className={styles.operator}>记录人：{record.operator}</Text>
+                </View>
               </View>
+            ))
+          ) : (
+            <View className={styles.empty}>
+              <Text className={styles.emptyIcon}>🌸</Text>
+              <Text className={styles.emptyText}>
+                {hasActiveFilter ? '没有符合条件的记录' : '暂无试香记录'}
+              </Text>
             </View>
-          ))
-        ) : (
-          <View className={styles.empty}>
-            <Text className={styles.icon}>🌸</Text>
-            <Text className={styles.text}>暂无试香记录</Text>
-          </View>
-        )}
-      </ScrollView>
+          )}
+        </ScrollView>
+      </View>
     </View>
   );
 };

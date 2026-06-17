@@ -4,12 +4,11 @@ import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
 import { useAppStore } from '@/store';
 import { cellarList } from '@/data/cellars';
-import { saleList } from '@/data/sales';
 import { customerList } from '@/data/customers';
 import dayjs from 'dayjs';
 
 const WorkshopPage: React.FC = () => {
-  const orders = useAppStore((state) => state.orders);
+  const { orders, sales } = useAppStore();
 
   const todayOrders = useMemo(() =>
     orders.filter((o) => dayjs(o.createTime).isSame(dayjs(), 'day')).length
@@ -21,9 +20,17 @@ const WorkshopPage: React.FC = () => {
 
   const maturedCellars = cellarList.filter((c) => c.status === 'matured').length;
 
-  const todaySales = saleList
-    .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'day'))
-    .reduce((sum, s) => sum + s.amount, 0);
+  const todaySales = useMemo(() =>
+    sales
+      .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'day'))
+      .reduce((sum, s) => sum + s.amount, 0)
+  , [sales]);
+
+  const monthSales = useMemo(() =>
+    sales
+      .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'month'))
+      .reduce((sum, s) => sum + s.amount, 0)
+  , [sales]);
 
   const menuItems = [
     { id: 'order', name: '定制订单', icon: '📋', color: 'order', path: '/pages/order/index' },
@@ -120,8 +127,8 @@ const WorkshopPage: React.FC = () => {
             <Text className={styles.label}>客户数</Text>
           </View>
           <View className={styles.statItem}>
-            <Text className={styles.num}>{cellarList.length}</Text>
-            <Text className={styles.label}>窖藏数</Text>
+            <Text className={styles.num}>¥{monthSales}</Text>
+            <Text className={styles.label}>本月销售</Text>
           </View>
         </View>
       </View>
