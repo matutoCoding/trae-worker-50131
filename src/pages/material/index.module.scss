@@ -1,0 +1,315 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  padding: $spacing-lg $page-padding;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: 0 0 32rpx 32rpx;
+  margin-bottom: -32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.pageTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-sm;
+  display: block;
+}
+
+.pageSub {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: $spacing-lg;
+  display: block;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: $radius-button;
+  padding: 0 $spacing-lg;
+  height: 80rpx;
+  backdrop-filter: blur(10px);
+
+  .searchIcon {
+    font-size: $font-size-lg;
+    margin-right: $spacing-sm;
+    color: rgba(255, 255, 255, 0.9);
+  }
+
+  .searchInput {
+    flex: 1;
+    font-size: $font-size-md;
+    color: $color-text-white;
+    background: transparent;
+    border: none;
+    outline: none;
+
+    &::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+  }
+}
+
+.statsSection {
+  padding: 0 $page-padding;
+  margin-top: $spacing-lg;
+}
+
+.statsRow {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.statsCard {
+  flex: 1;
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-md;
+  box-shadow: $shadow-card;
+
+  .num {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: block;
+    margin-bottom: 4rpx;
+  }
+
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  &.warning {
+    .num {
+      color: $color-warning;
+    }
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: $spacing-lg;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+}
+
+.categoryScroll {
+  white-space: nowrap;
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-md;
+}
+
+.categoryItem {
+  display: inline-block;
+  padding: 16rpx 28rpx;
+  margin-right: $spacing-md;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  .name {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    white-space: nowrap;
+  }
+
+  .count {
+    font-size: 20rpx;
+    color: $color-text-tertiary;
+    margin-left: 8rpx;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+    .name,
+    .count {
+      color: $color-text-white;
+    }
+  }
+}
+
+.materialList {
+  padding: 0 $page-padding;
+}
+
+.materialCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  display: flex;
+  gap: $spacing-md;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &.lowStock {
+    border: 2rpx solid $color-warning;
+    background: linear-gradient(to right, rgba(230, 126, 34, 0.05), $color-bg-card);
+  }
+}
+
+.materialImage {
+  width: 120rpx;
+  height: 120rpx;
+  border-radius: $radius-md;
+  flex-shrink: 0;
+  overflow: hidden;
+
+  .img {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+.materialInfo {
+  flex: 1;
+  min-width: 0;
+}
+
+.materialHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 8rpx;
+
+  .name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    @include text-ellipsis;
+  }
+}
+
+.materialMeta {
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+  margin-bottom: 8rpx;
+
+  .metaItem {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    display: flex;
+    align-items: center;
+    gap: 4rpx;
+
+    .icon {
+      font-size: $font-size-sm;
+    }
+  }
+}
+
+.stockInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-sm;
+  padding-top: $spacing-sm;
+  border-top: 1rpx dashed $color-divider;
+}
+
+.stockAmount {
+  .label {
+    font-size: 22rpx;
+    color: $color-text-tertiary;
+    margin-right: 8rpx;
+  }
+
+  .num {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-primary;
+
+    &.warning {
+      color: $color-warning;
+    }
+  }
+
+  .unit {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-left: 4rpx;
+  }
+}
+
+.qualityTag {
+  padding: 4rpx 12rpx;
+  background: rgba(218, 165, 32, 0.15);
+  border-radius: $radius-xs;
+
+  .text {
+    font-size: 20rpx;
+    color: $color-accent;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.originInfo {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+
+  .label {
+    color: $color-text-tertiary;
+  }
+
+  .value {
+    color: $color-text-secondary;
+  }
+}
+
+.warningBadge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  background: $color-warning;
+  color: white;
+  font-size: 20rpx;
+  padding: 4rpx 12rpx;
+  border-radius: $radius-xs;
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+
+  .icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}

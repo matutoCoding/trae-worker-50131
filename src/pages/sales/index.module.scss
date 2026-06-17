@@ -1,0 +1,315 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-dark 100%);
+  padding: $spacing-xl $page-padding;
+  color: white;
+}
+
+.headerTitle {
+  font-size: $font-size-lg;
+  font-weight: $font-weight-semibold;
+  margin-bottom: $spacing-md;
+}
+
+.statsGrid {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.statItem {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  text-align: center;
+
+  .value {
+    font-size: $font-size-xl;
+    font-weight: $font-weight-bold;
+    display: block;
+  }
+
+  .label {
+    font-size: $font-size-xs;
+    opacity: 0.85;
+    margin-top: 4rpx;
+  }
+}
+
+.tabsBar {
+  display: flex;
+  background: $color-bg-card;
+  padding: $spacing-sm $page-padding;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: $shadow-card;
+}
+
+.tabItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  position: relative;
+
+  .name {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+
+  &.active {
+    .name {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -$spacing-sm;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48rpx;
+      height: 6rpx;
+      background: $color-primary;
+      border-radius: 3rpx;
+    }
+  }
+}
+
+.salesList {
+  padding: $spacing-md $page-padding;
+}
+
+.dateSection {
+  margin-bottom: $spacing-md;
+}
+
+.dateHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+
+  .date {
+    font-size: $font-size-sm;
+    font-weight: $font-weight-medium;
+    color: $color-text-primary;
+  }
+
+  .dayTotal {
+    font-size: $font-size-sm;
+    color: $color-primary;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.saleCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.saleHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.saleInfo {
+  flex: 1;
+
+  .orderNo {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+
+  .productName {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    display: block;
+    margin-bottom: 4rpx;
+  }
+
+  .customer {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.amount {
+  text-align: right;
+
+  .value {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: block;
+  }
+
+  .payMethod {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    margin-top: 4rpx;
+  }
+}
+
+.saleBody {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-md;
+
+  .infoItem {
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .value {
+      font-size: $font-size-sm;
+      color: $color-text-secondary;
+    }
+  }
+}
+
+.saleFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+
+  .operator {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .actionBtn {
+    font-size: $font-size-sm;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.activitySection {
+  margin: $spacing-md $page-padding;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-md;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}
+
+.activityCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  display: flex;
+  gap: $spacing-md;
+
+  .activityIcon {
+    width: 100rpx;
+    height: 100rpx;
+    border-radius: $radius-md;
+    background: linear-gradient(135deg, #FFE0B2 0%, $color-accent 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48rpx;
+    flex-shrink: 0;
+  }
+
+  .activityInfo {
+    flex: 1;
+
+    .activityName {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: $color-text-primary;
+      display: block;
+      margin-bottom: 8rpx;
+    }
+
+    .activityTime {
+      font-size: $font-size-xs;
+      color: $color-text-secondary;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .activityDesc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .activityStatus {
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+
+  .icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}
+
+.notes {
+  background: $color-bg-warm;
+  border-radius: $radius-md;
+  padding: $spacing-sm $spacing-md;
+  margin-top: $spacing-sm;
+
+  .notesText {
+    font-size: $font-size-xs;
+    color: $color-text-secondary;
+    line-height: 1.5;
+  }
+}

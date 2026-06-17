@@ -1,0 +1,78 @@
+@use '@/styles/variables.scss' as *;
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: $radius-sm;
+  padding: 4rpx 12rpx;
+  line-height: 1.4;
+
+  .text {
+    font-size: $font-size-xs;
+    font-weight: $font-weight-medium;
+  }
+
+  &.sm {
+    padding: 2rpx 8rpx;
+    border-radius: $radius-xs;
+
+    .text {
+      font-size: 20rpx;
+    }
+  }
+
+  &.md {
+    padding: 6rpx 16rpx;
+    border-radius: $radius-sm;
+  }
+
+  &.default {
+    background: $color-bg-hover;
+    .text {
+      color: $color-text-secondary;
+    }
+  }
+
+  &.primary {
+    background: rgba(139, 69, 19, 0.1);
+    .text {
+      color: $color-primary;
+    }
+  }
+
+  &.success,
+  &.completed,
+  &.matured {
+    background: rgba(46, 139, 87, 0.1);
+    .text {
+      color: $color-success;
+    }
+  }
+
+  &.warning,
+  &.pending,
+  &.aging,
+  &.making {
+    background: rgba(230, 126, 34, 0.1);
+    .text {
+      color: $color-warning;
+    }
+  }
+
+  &.error,
+  &.cancelled {
+    background: rgba(192, 57, 43, 0.1);
+    .text {
+      color: $color-error;
+    }
+  }
+
+  &.info,
+  &.confirmed {
+    background: rgba(93, 64, 55, 0.1);
+    .text {
+      color: $color-info;
+    }
+  }
+}

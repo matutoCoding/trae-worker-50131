@@ -1,0 +1,264 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.searchBar {
+  background: $color-bg-card;
+  padding: $spacing-md $page-padding;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: $shadow-card;
+
+  .searchInput {
+    display: flex;
+    align-items: center;
+    background: $color-bg-warm;
+    border-radius: $radius-button;
+    padding: 0 $spacing-lg;
+    height: 72rpx;
+
+    .icon {
+      font-size: 28rpx;
+      margin-right: $spacing-sm;
+    }
+
+    .placeholder {
+      font-size: $font-size-sm;
+      color: $color-text-tertiary;
+    }
+  }
+}
+
+.statsBar {
+  display: flex;
+  padding: $spacing-md $page-padding;
+  gap: $spacing-sm;
+
+  .statItem {
+    flex: 1;
+    background: $color-bg-card;
+    border-radius: $radius-md;
+    padding: $spacing-md;
+    text-align: center;
+
+    .value {
+      font-size: $font-size-xl;
+      font-weight: $font-weight-bold;
+      color: $color-primary;
+      display: block;
+    }
+
+    .label {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+      margin-top: 4rpx;
+    }
+  }
+}
+
+.customerList {
+  padding: 0 $page-padding;
+}
+
+.customerCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.avatar {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-right: $spacing-md;
+  background: $color-secondary;
+  overflow: hidden;
+
+  .avatarImg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .avatarText {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+  }
+}
+
+.customerInfo {
+  flex: 1;
+
+  .name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+
+  .phone {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.orderCount {
+  text-align: right;
+
+  .num {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    display: block;
+  }
+
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}
+
+.preferenceTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+
+  .tag {
+    padding: 6rpx 16rpx;
+    background: $color-bg-warm;
+    border-radius: $radius-round;
+    font-size: $font-size-xs;
+    color: $color-primary;
+  }
+}
+
+.favoritesSection {
+  border-top: 1rpx solid $color-divider;
+  padding-top: $spacing-md;
+}
+
+.sectionLabel {
+  font-size: $font-size-xs;
+  color: $color-text-tertiary;
+  margin-bottom: $spacing-sm;
+  display: flex;
+  align-items: center;
+
+  .icon {
+    margin-right: 8rpx;
+  }
+}
+
+.favoriteList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+}
+
+.favoriteItem {
+  padding: 8rpx 20rpx;
+  background: linear-gradient(135deg, rgba($color-primary, 0.08) 0%, rgba($color-accent, 0.08) 100%);
+  border-radius: $radius-md;
+  font-size: $font-size-sm;
+  color: $color-text-secondary;
+  border: 1rpx solid rgba($color-primary, 0.15);
+}
+
+.customRecipes {
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.recipeItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-sm 0;
+
+  &:not(:last-child) {
+    border-bottom: 1rpx solid $color-divider;
+  }
+
+  .recipeInfo {
+    flex: 1;
+
+    .recipeName {
+      font-size: $font-size-sm;
+      color: $color-text-primary;
+      font-weight: $font-weight-medium;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .recipeDesc {
+      font-size: $font-size-xs;
+      color: $color-text-tertiary;
+    }
+  }
+
+  .recipeDate {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: $spacing-md;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+
+  .createTime {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .viewBtn {
+    font-size: $font-size-sm;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+
+  .icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}

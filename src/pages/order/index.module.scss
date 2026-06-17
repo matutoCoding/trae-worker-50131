@@ -1,0 +1,242 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.statusTabs {
+  display: flex;
+  background: $color-bg-card;
+  padding: $spacing-sm $page-padding;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: $shadow-card;
+}
+
+.tabItem {
+  flex: 1;
+  text-align: center;
+  padding: $spacing-sm 0;
+  position: relative;
+
+  .name {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    display: block;
+  }
+
+  .count {
+    font-size: 20rpx;
+    color: $color-text-tertiary;
+    margin-top: 4rpx;
+    display: block;
+  }
+
+  &.active {
+    .name {
+      color: $color-primary;
+      font-weight: $font-weight-semibold;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: -$spacing-sm;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 48rpx;
+      height: 6rpx;
+      background: $color-primary;
+      border-radius: 3rpx;
+    }
+  }
+}
+
+.orderList {
+  padding: $spacing-md $page-padding;
+}
+
+.orderCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+.orderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+  padding-bottom: $spacing-md;
+  border-bottom: 1rpx solid $color-divider;
+}
+
+.orderInfo {
+  flex: 1;
+
+  .orderNo {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+
+  .incenseType {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    display: block;
+    margin-bottom: 4rpx;
+  }
+
+  .customer {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+  }
+}
+
+.customerInfo {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin-top: $spacing-sm;
+
+  .avatar {
+    width: 56rpx;
+    height: 56rpx;
+    border-radius: 50%;
+    background: $color-secondary;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 24rpx;
+  }
+
+  .name {
+    font-size: $font-size-sm;
+    color: $color-text-primary;
+  }
+}
+
+.orderBody {
+  margin-bottom: $spacing-md;
+}
+
+.orderRow {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .label {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+
+  .value {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    text-align: right;
+    max-width: 60%;
+  }
+}
+
+.requirements {
+  background: $color-bg-warm;
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  margin-top: $spacing-md;
+
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+
+  .content {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    line-height: 1.6;
+  }
+}
+
+.orderFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.priceInfo {
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .price {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+
+    .paid {
+      font-size: $font-size-xs;
+      font-weight: normal;
+      color: $color-success;
+      margin-left: 8rpx;
+    }
+  }
+}
+
+.actionBtns {
+  display: flex;
+  gap: $spacing-sm;
+}
+
+.btn {
+  padding: 12rpx 24rpx;
+  border-radius: $radius-button;
+  font-size: $font-size-xs;
+  border: none;
+
+  &.primary {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+    color: white;
+  }
+
+  &.outline {
+    background: transparent;
+    border: 2rpx solid $color-border;
+    color: $color-text-secondary;
+  }
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+
+  .icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}

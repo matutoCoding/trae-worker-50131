@@ -1,0 +1,79 @@
+@use '@/styles/variables.scss' as *;
+
+.statCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  padding: $spacing-lg;
+  box-shadow: $shadow-card;
+
+  .label {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+    display: block;
+    margin-bottom: $spacing-sm;
+  }
+
+  .valueRow {
+    display: flex;
+    align-items: baseline;
+    margin-bottom: $spacing-xs;
+  }
+
+  .value {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-bold;
+    color: $color-text-primary;
+    line-height: 1.2;
+  }
+
+  .unit {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+    margin-left: $spacing-xs;
+  }
+
+  .trend {
+    display: flex;
+    align-items: center;
+    font-size: $font-size-xs;
+
+    &.trendUp {
+      color: $color-success;
+    }
+
+    &.trendDown {
+      color: $color-error;
+    }
+
+    &.trendStable {
+      color: $color-text-tertiary;
+    }
+  }
+
+  .trendIcon {
+    margin-right: 4rpx;
+    font-weight: $font-weight-bold;
+  }
+
+  &.highlight {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+    .label,
+    .unit,
+    .trendText {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .value {
+      color: $color-text-white;
+    }
+
+    .trend {
+      &.trendUp,
+      &.trendDown,
+      &.trendStable {
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+}

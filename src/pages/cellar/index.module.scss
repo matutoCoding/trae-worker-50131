@@ -1,0 +1,371 @@
+@use '@/styles/variables.scss' as *;
+
+.page {
+  min-height: 100vh;
+  background: $color-bg-page;
+  padding-bottom: 40rpx;
+}
+
+.header {
+  padding: $spacing-lg $page-padding;
+  background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+  border-radius: 0 0 32rpx 32rpx;
+  margin-bottom: -32rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.pageTitle {
+  font-size: $font-size-xl;
+  font-weight: $font-weight-bold;
+  color: $color-text-white;
+  margin-bottom: $spacing-sm;
+  display: block;
+}
+
+.pageSub {
+  font-size: $font-size-sm;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: $spacing-lg;
+  display: block;
+}
+
+.envInfo {
+  display: flex;
+  gap: $spacing-md;
+}
+
+.envItem {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: $radius-md;
+  padding: $spacing-md;
+  backdrop-filter: blur(10px);
+
+  .icon {
+    font-size: 36rpx;
+    display: block;
+    margin-bottom: 8rpx;
+  }
+
+  .value {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-white;
+    display: block;
+  }
+
+  .label {
+    font-size: $font-size-xs;
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.noticeBanner {
+  margin: $spacing-lg $page-padding 0;
+  background: linear-gradient(135deg, #FFF8E1 0%, #FFECB3 100%);
+  border-radius: $radius-lg;
+  padding: $spacing-md $spacing-lg;
+  display: flex;
+  align-items: center;
+  gap: $spacing-md;
+
+  .icon {
+    font-size: 40rpx;
+    flex-shrink: 0;
+  }
+
+  .content {
+    flex: 1;
+
+    .title {
+      font-size: $font-size-md;
+      font-weight: $font-weight-semibold;
+      color: #F57C00;
+      display: block;
+      margin-bottom: 4rpx;
+    }
+
+    .desc {
+      font-size: $font-size-xs;
+      color: #FF9800;
+    }
+  }
+
+  .action {
+    font-size: $font-size-sm;
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.section {
+  padding: 0 $page-padding;
+  margin-top: $spacing-lg;
+}
+
+.sectionTitle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+
+  .title {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+  }
+
+  .more {
+    font-size: $font-size-sm;
+    color: $color-primary;
+  }
+}
+
+.statusTabs {
+  display: flex;
+  gap: $spacing-sm;
+  padding: 0 $page-padding;
+  margin-bottom: $spacing-md;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.tabItem {
+  padding: 16rpx 28rpx;
+  background: $color-bg-card;
+  border-radius: $radius-button;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+  display: inline-flex;
+  align-items: center;
+
+  .name {
+    font-size: $font-size-sm;
+    color: $color-text-secondary;
+    white-space: nowrap;
+  }
+
+  .count {
+    font-size: 20rpx;
+    color: $color-text-tertiary;
+    margin-left: 8rpx;
+    background: $color-bg-hover;
+    padding: 2rpx 8rpx;
+    border-radius: 20rpx;
+  }
+
+  &.active {
+    background: linear-gradient(135deg, $color-primary 0%, $color-primary-light 100%);
+
+    .name,
+    .count {
+      color: $color-text-white;
+    }
+
+    .count {
+      background: rgba(255, 255, 255, 0.2);
+    }
+  }
+}
+
+.cellarList {
+  padding: 0 $page-padding;
+}
+
+.cellarCard {
+  background: $color-bg-card;
+  border-radius: $radius-lg;
+  overflow: hidden;
+  margin-bottom: $spacing-md;
+  box-shadow: $shadow-card;
+  transition: all $transition-base;
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: $shadow-card-hover;
+  }
+
+  &.matured {
+    border: 2rpx solid $color-success;
+  }
+
+  &.expiring {
+    border: 2rpx solid $color-warning;
+  }
+}
+
+.cardImage {
+  position: relative;
+  height: 200rpx;
+  overflow: hidden;
+
+  .img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, transparent 50%, rgba(0, 0, 0, 0.5) 100%);
+  }
+
+  .statusBadge {
+    position: absolute;
+    top: $spacing-md;
+    right: $spacing-md;
+  }
+
+  .location {
+    position: absolute;
+    bottom: $spacing-md;
+    left: $spacing-md;
+    color: white;
+    font-size: $font-size-sm;
+    display: flex;
+    align-items: center;
+    gap: 8rpx;
+
+    .icon {
+      font-size: $font-size-md;
+    }
+  }
+}
+
+.cardContent {
+  padding: $spacing-lg;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-md;
+
+  .name {
+    font-size: $font-size-lg;
+    font-weight: $font-weight-semibold;
+    color: $color-text-primary;
+    display: block;
+    margin-bottom: 4rpx;
+  }
+
+  .batchNo {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}
+
+.agingInfo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-md;
+}
+
+.agingDays {
+  .num {
+    font-size: $font-size-xxl;
+    font-weight: $font-weight-bold;
+    color: $color-primary;
+    line-height: 1;
+  }
+
+  .unit {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+    margin-left: 4rpx;
+  }
+
+  .label {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+    display: block;
+    margin-top: 4rpx;
+  }
+}
+
+.agingProgress {
+  flex: 1;
+  margin-left: $spacing-xl;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+
+  .label,
+  .percent {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+
+  .percent {
+    color: $color-primary;
+    font-weight: $font-weight-medium;
+  }
+}
+
+.progressBar {
+  height: 12rpx;
+  background: $color-bg-hover;
+  border-radius: $radius-round;
+  overflow: hidden;
+
+  .fill {
+    height: 100%;
+    background: linear-gradient(90deg, $color-primary 0%, $color-primary-light 100%);
+    border-radius: $radius-round;
+    transition: width $transition-slow ease;
+
+    &.matured {
+      background: linear-gradient(90deg, $color-success 0%, #4CAF50 100%);
+    }
+  }
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: $spacing-md;
+  border-top: 1rpx solid $color-divider;
+}
+
+.footerItem {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+
+  .icon {
+    font-size: $font-size-md;
+  }
+
+  .text {
+    font-size: $font-size-xs;
+    color: $color-text-tertiary;
+  }
+}
+
+.weightInfo {
+  font-size: $font-size-sm;
+  font-weight: $font-weight-medium;
+  color: $color-text-secondary;
+}
+
+.empty {
+  padding: 120rpx 0;
+  text-align: center;
+
+  .icon {
+    font-size: 80rpx;
+    margin-bottom: $spacing-md;
+  }
+
+  .text {
+    font-size: $font-size-sm;
+    color: $color-text-tertiary;
+  }
+}
