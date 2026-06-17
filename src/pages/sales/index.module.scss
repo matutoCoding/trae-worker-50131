@@ -151,6 +151,21 @@
     margin-bottom: 4rpx;
   }
 
+  .productMeta {
+    display: flex;
+    align-items: center;
+    gap: $spacing-sm;
+  }
+
+  .categoryTag {
+    display: inline-block;
+    padding: 2rpx 12rpx;
+    background: rgba($color-primary, 0.1);
+    border-radius: $radius-round;
+    font-size: 20rpx;
+    color: $color-primary;
+  }
+
   .customer {
     font-size: $font-size-sm;
     color: $color-text-secondary;
@@ -415,6 +430,28 @@
   background: $color-bg-page;
   padding: $spacing-sm $spacing-md;
   border-radius: $radius-sm;
+}
+
+.categoryTags {
+  flex: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+}
+
+.categoryTag {
+  padding: 8rpx 20rpx;
+  background: $color-bg-warm;
+  border-radius: $radius-round;
+  font-size: $font-size-xs;
+  color: $color-text-secondary;
+  border: 2rpx solid transparent;
+
+  &.activeTag {
+    background: rgba($color-primary, 0.1);
+    border-color: $color-primary;
+    color: $color-primary;
+  }
 }
 
 .filterActions {

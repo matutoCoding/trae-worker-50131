@@ -12,7 +12,8 @@ export default defineAppConfig({
     'pages/recipe-detail/index',
     'pages/order-add/index',
     'pages/trial/index',
-    'pages/customer-detail/index'
+    'pages/customer-detail/index',
+    'pages/order-detail/index'
   ],
   window: {
     backgroundTextStyle: 'light',

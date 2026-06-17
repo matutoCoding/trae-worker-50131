@@ -3,6 +3,7 @@ import { persist } from 'zustand/middleware';
 import { CustomOrder, TrialRecord, SaleRecord } from '@/types/incense';
 import { orderList as initialOrderList } from '@/data/orders';
 import { saleList as initialSaleList } from '@/data/sales';
+import { recipeList } from '@/data/recipes';
 import dayjs from 'dayjs';
 
 interface AppState {
@@ -109,8 +110,11 @@ export const useAppStore = create<AppState>()(
       },
 
       addSaleRecord: (recordData) => {
+        const matchedRecipe = recipeList.find((r) => r.name === recordData.productName);
+        const productCategory = matchedRecipe ? matchedRecipe.category : '其他';
         const newRecord: SaleRecord = {
           ...recordData,
+          productCategory,
           id: Date.now().toString(),
           orderNo: generateSaleNo(),
           saleTime: dayjs().format('YYYY-MM-DD HH:mm:ss')

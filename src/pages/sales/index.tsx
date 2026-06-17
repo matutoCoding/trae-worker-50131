@@ -11,6 +11,8 @@ import dayjs from 'dayjs';
 
 type TabType = 'sales' | 'activity';
 
+const productCategories = ['单方香', '古方合香', '功用香'];
+
 const SalesPage: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('sales');
   const [showAddForm, setShowAddForm] = useState(false);
@@ -18,6 +20,7 @@ const SalesPage: React.FC = () => {
   const [filterDate, setFilterDate] = useState('');
   const [filterCustomer, setFilterCustomer] = useState('');
   const [filterProduct, setFilterProduct] = useState('');
+  const [filterCategory, setFilterCategory] = useState('');
 
   const { sales, addSaleRecord } = useAppStore();
 
@@ -32,19 +35,6 @@ const SalesPage: React.FC = () => {
     notes: ''
   });
 
-  const stats = useMemo(() => {
-    const monthSales = sales.filter((s) =>
-      dayjs(s.saleTime).isSame(dayjs(), 'month')
-    );
-    const totalAmount = monthSales.reduce((sum, s) => sum + s.amount, 0);
-    const totalOrders = monthSales.length;
-    const avgOrderValue = totalOrders > 0 ? Math.round(totalAmount / totalOrders) : 0;
-    const todayAmount = sales
-      .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'day'))
-      .reduce((sum, s) => sum + s.amount, 0);
-    return { totalAmount, totalOrders, avgOrderValue, todayAmount };
-  }, [sales]);
-
   const filteredSales = useMemo(() => {
     let list = [...sales];
 
@@ -56,17 +46,34 @@ const SalesPage: React.FC = () => {
       list = list.filter((s) => s.customerName.includes(filterCustomer));
     }
 
+    if (filterCategory) {
+      list = list.filter((s) => s.productCategory === filterCategory);
+    }
+
     if (filterProduct) {
       list = list.filter((s) => s.productName.includes(filterProduct));
     }
 
-    return list;
-  }, [sales, filterDate, filterCustomer, filterProduct]);
+    return list.sort((a, b) => dayjs(b.saleTime).valueOf() - dayjs(a.saleTime).valueOf());
+  }, [sales, filterDate, filterCustomer, filterCategory, filterProduct]);
+
+  const stats = useMemo(() => {
+    const monthSales = filteredSales.filter((s) =>
+      dayjs(s.saleTime).isSame(dayjs(), 'month')
+    );
+    const totalAmount = monthSales.reduce((sum, s) => sum + s.amount, 0);
+    const totalOrders = monthSales.length;
+    const avgOrderValue = totalOrders > 0 ? Math.round(totalAmount / totalOrders) : 0;
+    const todayAmount = filteredSales
+      .filter((s) => dayjs(s.saleTime).isSame(dayjs(), 'day'))
+      .reduce((sum, s) => sum + s.amount, 0);
+    return { totalAmount, totalOrders, avgOrderValue, todayAmount };
+  }, [filteredSales]);
 
   const groupedSales = useMemo(() => {
     const groups: Record<string, typeof filteredSales> = {};
     filteredSales.forEach((sale) => {
-      const date = dayjs(s.saleTime).format('YYYY-MM-DD');
+      const date = dayjs(sale.saleTime).format('YYYY-MM-DD');
       if (!groups[date]) {
         groups[date] = [];
       }
@@ -244,19 +251,22 @@ const SalesPage: React.FC = () => {
     setFilterDate('');
     setFilterCustomer('');
     setFilterProduct('');
+    setFilterCategory('');
   };
+
+  const hasActiveFilter = !!(filterDate || filterCustomer || filterProduct || filterCategory);
 
   const handleSelectDate = () => {
     const options = [
       { label: '今天', value: dayjs().format('YYYY-MM-DD') },
       { label: '昨天', value: dayjs().subtract(1, 'day').format('YYYY-MM-DD') },
-      { label: '本周', value: '' },
-      { label: '本月', value: '' }
+      { label: '前天', value: dayjs().subtract(2, 'day').format('YYYY-MM-DD') },
+      { label: '不限', value: '' }
     ];
     Taro.showActionSheet({
       itemList: options.map((o) => o.label),
       success: (res) => {
-        if (res.tapIndex !== undefined && res.tapIndex < 2) {
+        if (res.tapIndex !== undefined) {
           setFilterDate(options[res.tapIndex].value);
         }
       }
@@ -313,9 +323,7 @@ const SalesPage: React.FC = () => {
           <View className={styles.actionBar}>
             <View className={styles.filterBtn} onClick={() => setShowFilter(!showFilter)}>
               <Text>🔍 筛选</Text>
-              {(filterDate || filterCustomer || filterProduct) && (
-                <View className={styles.filterDot} />
-              )}
+              {hasActiveFilter && <View className={styles.filterDot} />}
             </View>
             <View className={styles.addBtn} onClick={() => setShowAddForm(true)}>
               <Text>➕ 新增销售</Text>
@@ -346,7 +354,27 @@ const SalesPage: React.FC = () => {
                 />
               </View>
               <View className={styles.filterRow}>
-                <Text className={styles.filterLabel}>香品</Text>
+                <Text className={styles.filterLabel}>香品类型</Text>
+                <View className={styles.categoryTags}>
+                  <View
+                    className={classnames(styles.categoryTag, !filterCategory && styles.activeTag)}
+                    onClick={() => setFilterCategory('')}
+                  >
+                    <Text>全部</Text>
+                  </View>
+                  {productCategories.map((cat) => (
+                    <View
+                      key={cat}
+                      className={classnames(styles.categoryTag, filterCategory === cat && styles.activeTag)}
+                      onClick={() => setFilterCategory(cat)}
+                    >
+                      <Text>{cat}</Text>
+                    </View>
+                  ))}
+                </View>
+              </View>
+              <View className={styles.filterRow}>
+                <Text className={styles.filterLabel}>香品名</Text>
                 <Input
                   className={styles.filterInput}
                   placeholder="输入香品名称"
@@ -467,7 +495,7 @@ const SalesPage: React.FC = () => {
             </View>
           )}
 
-          {/* 销售记录列表 */}
+          {/* 销售记录列表 - 按天分组 */}
           <ScrollView className={styles.salesList} scrollY>
             {groupedSales.length > 0 ? (
               groupedSales.map(([date, salesList]) => (
@@ -486,9 +514,14 @@ const SalesPage: React.FC = () => {
                         <View className={styles.saleInfo}>
                           <Text className={styles.orderNo}>订单号：{sale.orderNo}</Text>
                           <Text className={styles.productName}>{sale.productName}</Text>
-                          <Text className={styles.customer}>
-                            {sale.quantity} {sale.unit} · {sale.customerName}
-                          </Text>
+                          <View className={styles.productMeta}>
+                            <Text className={styles.categoryTag}>
+                              {sale.productCategory || '其他'}
+                            </Text>
+                            <Text className={styles.customer}>
+                              {sale.quantity} {sale.unit} · {sale.customerName}
+                            </Text>
+                          </View>
                         </View>
                         <View className={styles.amount}>
                           <Text className={styles.value}>¥{sale.amount}</Text>
@@ -521,7 +554,9 @@ const SalesPage: React.FC = () => {
             ) : (
               <View className={styles.empty}>
                 <Text className={styles.icon}>💰</Text>
-                <Text className={styles.text}>暂无销售记录</Text>
+                <Text className={styles.text}>
+                  {hasActiveFilter ? '没有符合条件的记录' : '暂无销售记录'}
+                </Text>
               </View>
             )}
           </ScrollView>

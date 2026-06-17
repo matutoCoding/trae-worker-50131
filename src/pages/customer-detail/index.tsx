@@ -62,9 +62,11 @@ const CustomerDetailPage: React.FC = () => {
     Taro.navigateBack();
   };
 
-  const handleOrderClick = (orderId: string) => {
-    console.log('[CustomerDetail] 点击订单:', orderId);
-    Taro.showToast({ title: '订单详情开发中', icon: 'none' });
+  const handleOrderClick = (orderId: string, orderStatus: string) => {
+    console.log('[CustomerDetail] 点击订单:', orderId, '状态:', orderStatus);
+    Taro.navigateTo({
+      url: `/pages/order-detail/index?id=${orderId}`
+    });
   };
 
   const handleRecipeClick = (recipeName: string) => {
@@ -212,7 +214,7 @@ const CustomerDetailPage: React.FC = () => {
               <View
                 key={order.id}
                 className={styles.orderItem}
-                onClick={() => handleOrderClick(order.id)}
+                onClick={() => handleOrderClick(order.id, order.status)}
               >
                 <View className={styles.orderHeader}>
                   <Text className={styles.orderNo}>订单号：{order.orderNo}</Text>

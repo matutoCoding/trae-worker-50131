@@ -1,81 +1,58 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { View, Text, Image } from '@tarojs/components';
-import Taro, { useRouter, useDidShow } from '@tarojs/taro';
+import React, { useState, useMemo, useCallback } from 'react';
+import { View, Text, Image, ScrollView } from '@tarojs/components';
+import Taro, { getCurrentInstance, useDidShow } from '@tarojs/taro';
 import styles from './index.module.scss';
 import { recipeList } from '@/data/recipes';
 import dayjs from 'dayjs';
 
 const RecipeDetailPage: React.FC = () => {
-  const router = useRouter();
-  const recipeId = router.params.id || '';
   const [imageError, setImageError] = useState(false);
   const [pageReady, setPageReady] = useState(false);
-
-  useEffect(() => {
-    console.log('[RecipeDetail] 页面初始化, recipeId:', recipeId);
-    const timer = setTimeout(() => {
-      setPageReady(true);
-    }, 100);
-    return () => clearTimeout(timer);
-  }, [recipeId]);
+  const [recipeId, setRecipeId] = useState('');
 
   useDidShow(() => {
-    console.log('[RecipeDetail] 页面显示, recipeId:', recipeId);
-    if (!recipeId) {
-      console.warn('[RecipeDetail] 没有收到香方ID参数');
+    try {
+      const instance = getCurrentInstance();
+      const id = instance?.router?.params?.id || '';
+      console.log('[RecipeDetail] useDidShow, id:', id);
+      if (id && id !== recipeId) {
+        setRecipeId(id);
+        setImageError(false);
+      }
+      if (id) {
+        setPageReady(true);
+      } else {
+        console.warn('[RecipeDetail] 未获取到 id 参数');
+        const timer = setTimeout(() => setPageReady(true), 300);
+        return () => clearTimeout(timer);
+      }
+    } catch (e) {
+      console.error('[RecipeDetail] 获取路由参数失败:', e);
+      setPageReady(true);
     }
   });
 
   const recipe = useMemo(() => {
-    if (!recipeId) {
-      console.warn('[RecipeDetail] recipeId 为空');
-      return null;
-    }
+    if (!recipeId) return null;
     const found = recipeList.find((r) => r.id === recipeId);
-    console.log('[RecipeDetail] 查找香方结果:', found ? found.name : '未找到');
-    return found;
+    console.log('[RecipeDetail] 查找结果:', found ? found.name : '未找到', 'id:', recipeId);
+    return found || null;
   }, [recipeId]);
-
-  if (!pageReady) {
-    return (
-      <View className={styles.page}>
-        <View className={styles.loading}>
-          <Text className={styles.loadingIcon}>🍃</Text>
-          <Text className={styles.loadingText}>正在加载香方...</Text>
-        </View>
-      </View>
-    );
-  }
-
-  if (!recipe) {
-    return (
-      <View className={styles.page}>
-        <View className={styles.error}>
-          <Text className={styles.errorIcon}>📜</Text>
-          <Text className={styles.errorTitle}>未找到香方</Text>
-          <Text className={styles.errorDesc}>该香方可能不存在或已被移除</Text>
-          <View className={styles.errorBtn} onClick={() => Taro.navigateBack()}>
-            <Text>返回香方库</Text>
-          </View>
-        </View>
-      </View>
-    );
-  }
 
   const totalWeight = useMemo(() => {
     if (!recipe || !recipe.ingredients) return 0;
     return recipe.ingredients.reduce((sum, ing) => sum + (ing.weight || 0), 0);
   }, [recipe]);
 
-  const getDifficultyStars = (difficulty: string) => {
+  const getDifficultyStars = useCallback((difficulty: string) => {
     const map: Record<string, number> = { easy: 1, medium: 2, hard: 3 };
     return '★'.repeat(map[difficulty] || 1);
-  };
+  }, []);
 
-  const getDifficultyText = (difficulty: string) => {
+  const getDifficultyText = useCallback((difficulty: string) => {
     const map: Record<string, string> = { easy: '简单', medium: '中等', hard: '复杂' };
     return map[difficulty] || '简单';
-  };
+  }, []);
 
   const processSteps = useMemo(() => {
     if (!recipe) return [];
@@ -101,7 +78,7 @@ const RecipeDetailPage: React.FC = () => {
   }, [recipe]);
 
   const handleTrial = () => {
-    console.log('[RecipeDetail] 跳转到试香页面:', recipe.id, recipe.name);
+    if (!recipe) return;
     try {
       Taro.navigateTo({
         url: `/pages/trial/index?recipeId=${encodeURIComponent(recipe.id)}&recipeName=${encodeURIComponent(recipe.name)}`
@@ -113,26 +90,47 @@ const RecipeDetailPage: React.FC = () => {
   };
 
   const handleBlending = () => {
-    console.log('[RecipeDetail] 开始配香');
     Taro.showToast({ title: '配香功能开发中', icon: 'none' });
   };
 
   const handleBack = () => {
-    console.log('[RecipeDetail] 返回香方库');
     Taro.navigateBack().catch(() => {
-      console.warn('[RecipeDetail] navigateBack 失败，尝试 switchTab');
       Taro.switchTab({ url: '/pages/index/index' });
     });
   };
 
   const handleImageError = () => {
-    console.warn('[RecipeDetail] 图片加载失败:', recipe.imageUrl);
     setImageError(true);
   };
 
+  if (!pageReady) {
+    return (
+      <View className={styles.page}>
+        <View className={styles.loading}>
+          <Text className={styles.loadingIcon}>🍃</Text>
+          <Text className={styles.loadingText}>正在加载香方...</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (!recipe) {
+    return (
+      <View className={styles.page}>
+        <View className={styles.error}>
+          <Text className={styles.errorIcon}>📜</Text>
+          <Text className={styles.errorTitle}>未找到香方</Text>
+          <Text className={styles.errorDesc}>该香方可能不存在或已被移除</Text>
+          <View className={styles.errorBtn} onClick={handleBack}>
+            <Text>返回上一页</Text>
+          </View>
+        </View>
+      </View>
+    );
+  }
+
   return (
-    <View className={styles.page}>
-      {/* 顶部大图 */}
+    <ScrollView className={styles.page} scrollY>
       <View className={styles.headerImage}>
         {!imageError ? (
           <Image
@@ -153,7 +151,6 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       </View>
 
-      {/* 基本信息 */}
       <View className={styles.basicInfo}>
         <Text className={styles.description}>
           {recipe.description || '此香方为传统名香，香气醇厚悠远，具有养神安心之效。'}
@@ -188,7 +185,6 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       </View>
 
-      {/* 功效 */}
       {recipe.efficacy && recipe.efficacy.length > 0 && (
         <View className={styles.efficacySection}>
           <View className={styles.sectionTitle}>
@@ -205,7 +201,6 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       )}
 
-      {/* 完整配比 */}
       {recipe.ingredients && recipe.ingredients.length > 0 && (
         <View className={styles.ingredientsSection}>
           <View className={styles.sectionTitle}>
@@ -234,7 +229,6 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       )}
 
-      {/* 炮制方法 */}
       {recipe.method && (
         <View className={styles.methodSection}>
           <View className={styles.sectionTitle}>
@@ -247,7 +241,6 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       )}
 
-      {/* 工艺步骤 */}
       {processSteps.length > 0 && (
         <View className={styles.processSection}>
           <View className={styles.sectionTitle}>
@@ -269,7 +262,8 @@ const RecipeDetailPage: React.FC = () => {
         </View>
       )}
 
-      {/* 底部操作栏 */}
+      <View style={{ height: 120 }} />
+
       <View className={styles.footer}>
         <View className={`${styles.btn} ${styles.secondary}`} onClick={handleTrial}>
           🌸 香品试香
@@ -278,21 +272,7 @@ const RecipeDetailPage: React.FC = () => {
           🍃 开始配香
         </View>
       </View>
-
-      {/* 返回按钮 */}
-      <Text
-        style={{
-          textAlign: 'center',
-          fontSize: 24,
-          color: '#86909C',
-          marginTop: 16,
-          marginBottom: 100
-        }}
-        onClick={handleBack}
-      >
-        ← 返回香方库
-      </Text>
-    </View>
+    </ScrollView>
   );
 };
 

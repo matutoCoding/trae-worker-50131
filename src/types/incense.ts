@@ -139,6 +139,7 @@ export interface SaleRecord {
   id: string;
   orderNo: string;
   productName: string;
+  productCategory: string;
   customerName: string;
   quantity: number;
   unit: string;

@@ -56,7 +56,7 @@ const OrderPage: React.FC = () => {
 
   const handleOrderClick = (id: string) => {
     console.log('[Order] 点击订单:', id);
-    Taro.showToast({ title: '订单详情开发中', icon: 'none' });
+    Taro.navigateTo({ url: `/pages/order-detail/index?id=${id}` });
   };
 
   const handleConfirm = (e: React.MouseEvent, id: string) => {
