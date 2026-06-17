@@ -1,21 +1,23 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { View, Text } from '@tarojs/components';
 import Taro from '@tarojs/taro';
 import styles from './index.module.scss';
-import { orderList } from '@/data/orders';
+import { useAppStore } from '@/store';
 import { cellarList } from '@/data/cellars';
 import { saleList } from '@/data/sales';
 import { customerList } from '@/data/customers';
 import dayjs from 'dayjs';
 
 const WorkshopPage: React.FC = () => {
-  const todayOrders = orderList.filter((o) =>
-    dayjs(o.createTime).isSame(dayjs(), 'day')
-  ).length;
+  const orders = useAppStore((state) => state.orders);
 
-  const pendingOrders = orderList.filter(
-    (o) => o.status === 'pending' || o.status === 'confirmed'
-  ).length;
+  const todayOrders = useMemo(() =>
+    orders.filter((o) => dayjs(o.createTime).isSame(dayjs(), 'day')).length
+  , [orders]);
+
+  const pendingOrders = useMemo(() =>
+    orders.filter((o) => o.status === 'pending' || o.status === 'confirmed').length
+  , [orders]);
 
   const maturedCellars = cellarList.filter((c) => c.status === 'matured').length;
 
@@ -34,7 +36,7 @@ const WorkshopPage: React.FC = () => {
     { id: 'setting', name: '设置', icon: '⚙️', color: 'setting', path: '' }
   ];
 
-  const todoList = [
+  const todoList = useMemo(() => [
     {
       id: '1',
       type: 'warning',
@@ -62,7 +64,7 @@ const WorkshopPage: React.FC = () => {
       action: '详情',
       path: ''
     }
-  ];
+  ], [pendingOrders, maturedCellars]);
 
   const handleMenuClick = (item: any) => {
     console.log('[Workshop] 点击菜单:', item.id);
